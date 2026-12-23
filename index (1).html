@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Das grosse Familien-Weihnachtsquiz</title>
+<meta name="description" content="18 Fragen, ein Schneemann und jede Menge Schneebälle. Wie viele Lichter bringst du zum Leuchten?">
+<meta property="og:title" content="Das grosse Familien-Weihnachtsquiz ⛄">
+<meta property="og:description" content="18 Fragen, ein Schneemann und jede Menge Schneebälle. Wie viele Lichter bringst du zum Leuchten?">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#232f5c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛄</text></svg>">
+
+<script>
+/* =====================================================================
+   HIER KANNST DU DIE FRAGEN ÄNDERN
+   frage:    der Fragetext
+   richtig:  die richtige Antwort
+   falsch:   die falschen Antworten (werden automatisch gemischt)
+   info:     erscheint nach dem Antworten
+   quelle:   optional, Name und Link zum Nachlesen
+   ernst:    optional, true = keine Witze und kein Konfetti
+   Eigene Familienfragen einfach nach demselben Muster ergänzen.
+   ===================================================================== */
+const FRAGEN = [
+  {
+    frage: "Wie viele Rentiere ziehen den Schlitten, wenn Rudolph dabei ist?",
+    richtig: "9",
+    falsch: ["6", "8", "12"],
+    info: "Acht Rentiere sind die Stammbesetzung. Rudolph kam erst 1939 dazu."
+  },
+  {
+    frage: "Welche Jahreszeit ist an Weihnachten in Australien?",
+    richtig: "Sommer",
+    falsch: ["Winter", "Frühling", "Herbst"],
+    info: "Deshalb feiern dort manche mit Grillen am Strand."
+  },
+  {
+    frage: "Was kommt in Japan an Weihnachten bei vielen auf den Tisch?",
+    richtig: "Frittiertes Hähnchen vom Schnellimbiss",
+    falsch: ["Gänsebraten mit Klössen", "Kartoffelsalat mit Würstchen", "Lebkuchen mit Sojasosse"],
+    info: "Eine Werbekampagne aus den 1970ern machte das zur Tradition. Viele bestellen lange vor."
+  },
+  {
+    frage: "Woran soll die Form des Christstollens erinnern?",
+    richtig: "An das in Windeln gewickelte Christkind",
+    falsch: ["An die mit Stroh gefüllte Krippe", "An ein schlafendes Lamm der Hirten", "An den verschneiten Stall von Bethlehem"],
+    info: "Der Puderzucker steht dabei für die weissen Windeln."
+  },
+  {
+    frage: "Welches Land schenkt London jedes Jahr den Baum für den Trafalgar Square?",
+    richtig: "Norwegen",
+    falsch: ["Finnland", "Kanada", "Schottland"],
+    info: "Als Dank für die britische Hilfe im Zweiten Weltkrieg, jedes Jahr seit 1947."
+  },
+
+  /* ---------- Schweiz ---------- */
+  {
+    frage: "Wie heisst der Begleiter vom Samichlaus in der Deutschschweiz?",
+    richtig: "Schmutzli",
+    falsch: ["Terminator", "Donald", "Kolleg Essig"],
+    info: "Er trägt oft eine braune Kutte und hat eine Rute dabei.",
+    quelle: { name: "SRF", url: "https://srf.ch/radio-srf-1/mundart/weltberuehmter-grieche-wie-ein-bischof-aus-kleinasien-zum-samichlaus-wurde" }
+  },
+  {
+    frage: "Welches Tier hilft dem Samichlaus traditionell beim Tragen?",
+    richtig: "Ein Esel",
+    falsch: ["Ein Rentier", "Ein Bernhardiner", "Eine Kuh"],
+    info: "Rentiere gehören zum Santa Claus. In der Schweiz schleppt der Esel den Sack.",
+    quelle: { name: "SRF Kids", url: "https://www.srf.ch/kids/srf-kids-reporter-in-santi-niggi-naeggi-was-steckt-hinter-der-samichlaus-tradition" }
+  },
+  {
+    frage: "Worauf spielt der Name «Grittibänz» an?",
+    richtig: "Auf einen Mann mit gespreizten Beinen",
+    falsch: ["Auf einen Bäcker mit dickem Bauch", "Auf einen Bären mit einer Zipfelmütze", "Auf einen Buben mit frechem Mundwerk"],
+    info: "«Gritti» war ein alter Mann, der breitbeinig geht. In Basel heisst das Gebäck Grättimaa.",
+    quelle: { name: "Schweizer Bäcker-Confiseure (PDF)", url: "https://swissbaker.ch/wp-content/uploads/2022/12/grittibaenz-oder-grittibaenzin.pdf" }
+  },
+  {
+    frage: "Was tragen Hunderte Männer beim Klausjagen in Küssnacht durchs Dorf?",
+    richtig: "Riesige, leuchtende Bischofsmützen",
+    falsch: ["Brennende Weihnachtsbäume", "Lebensgrosse Kühe aus Holz", "Drei Meter lange Grittibänzen"],
+    info: "Sie heissen Iffelen, und manche sind über zwei Meter hoch.",
+    quelle: { name: "SRF", url: "https://www.srf.ch/news/schweiz/kuessnachter-tradition-maedchen-und-frauen-verboten-klausjagen-ist-eine-maennerdomaene" }
+  },
+  {
+    frage: "In Urnäsch feiert man zweimal Silvester: am 31. Dezember und am …?",
+    richtig: "13. Januar",
+    falsch: ["6. Januar", "1. August", "11. November"],
+    info: "Der zweite Termin folgt dem alten julianischen Kalender. Dann ziehen wieder die Silvesterchläuse los.",
+    quelle: { name: "SRF", url: "https://www.srf.ch/news/schweiz/alter-silvester-ein-ehemaliger-silvesterchlaus-ueber-den-ausserrhoder-brauch" }
+  },
+  {
+    frage: "Welche drei Typen von Silvesterchläusen gibt es im Appenzellerland?",
+    richtig: "Schöne, Wüeschte und Schö-Wüeschte",
+    falsch: ["Glögglir, Buttmandli und Pärchtler", "Trychler, Iffelen und Geisslen"],
+    info: "Die Schönen tragen Samt und Glasperlen, die Wüeschten Stroh und gruselige Larven. Die Schö-Wüeschten sind eine Mischung aus beidem.",
+    quelle: { name: "UFA-Revue", url: "https://www.ufarevue.ch/landleben/die-schoe-wueeschte-und-andere-gestalten" }
+  },
+
+  /* ---------- Orte ---------- */
+  {
+    frage: "In welchem Jahr vereinigte sich Oberwil mit Lieli?",
+    richtig: "1908",
+    falsch: ["1893", "1924", "1951"],
+    info: "Die Gemeinde hiess zuerst nur Oberwil. Den Namen Oberwil-Lieli trägt sie erst seit 1984.",
+    quelle: { name: "Historisches Lexikon der Schweiz", url: "https://hls-dhs-dss.ch/de/articles/001673/2018-01-29/" }
+  },
+  {
+    frage: "Welcher Aufruhr im Distrikt Gelterkinden wurde im Oktober 1800 mit Hilfe französischer Truppen niedergeschlagen?",
+    richtig: "Bodenzinssturm",
+    falsch: ["Gemeindejoggeliputsch", "Trennungswirren", "Posamenteraufstand"],
+    info: "Die Regierung wollte die alten Bodenzinsen wieder einführen. Das kam gar nicht gut an.",
+    quelle: { name: "Historisches Lexikon der Schweiz", url: "https://hls-dhs-dss.ch/de/articles/001222/2006-11-23/" }
+  },
+  {
+    frage: "Welcher Betrieb in Hettlingen besitzt die einzige erhaltene Hanfreibe im Kanton Zürich?",
+    richtig: "Die Eichmühle",
+    falsch: ["Die ehafte Taverne", "Das Kloster Paradies", "Die Wasserburg der Herren von Hettlingen"],
+    info: "Die Mühle wurde schon 1386 erwähnt. Mit der Hanfreibe machte man Hanffasern weich.",
+    quelle: { name: "Historisches Lexikon der Schweiz", url: "https://hls-dhs-dss.ch/de/articles/000148/2007-12-13/" }
+  },
+  {
+    frage: "Welches Unglück geschah am 22. Juni 1820 bei der Aufrichtefeier der neuen Kirche in Gossau ZH?",
+    richtig: "Der Dachstuhl stürzte ein",
+    falsch: ["Ein Grossbrand zerstörte den Dorfkern", "Der alte gotische Kirchturm kippte um", "Ein Dammbruch überflutete das Gossauer Ried"],
+    info: "Dabei starben 25 Menschen, rund 300 wurden verletzt.",
+    ernst: true,
+    quelle: { name: "Historisches Lexikon der Schweiz", url: "https://hls-dhs-dss.ch/de/articles/000087/2013-11-28/" }
+  },
+  {
+    frage: "Welche Grossanlage entstand zwischen 1965 und 1975 in Niederhasli?",
+    richtig: "Das grösste Tanklager der Schweiz",
+    falsch: ["Das grösste Unterwerk der Schweiz", "Das grösste Kieswerk des Kantons Zürich", "Das grösste Kehrichtheizkraftwerk der Ostschweiz"],
+    info: "Bis 1950 war Niederhasli noch stark von der Landwirtschaft geprägt.",
+    quelle: { name: "Historisches Lexikon der Schweiz", url: "https://hls-dhs-dss.ch/de/articles/000070/2009-08-04/" }
+  },
+  {
+    frage: "Welcher Ortsteil ist heute der Gemeindesitz von Montecopiolo in Italien?",
+    richtig: "Villagrande",
+    falsch: ["Pugliano", "Monte Boaggine", "San Leo"],
+    info: "Villagrande ist der Hauptort der Gemeinde in der Provinz Rimini.",
+    quelle: { name: "Wikipedia (italienisch)", url: "https://it.wikipedia.org/wiki/Montecopiolo" }
+  },
+  {
+    frage: "Welche Fabrik samt Werksiedlung entstand in den 1930er-Jahren in Möhlin und stellte 1990 die Produktion ein?",
+    richtig: "Die Schuhfabrik Bata",
+    falsch: ["Die Saline Riburg", "Die Bözbergbahn-Werkstätte", "Die Eisengiesserei Rappershausen"],
+    info: "Die Fabrik und ihre Siedlung gelten als architektonisch bemerkenswert.",
+    quelle: { name: "Historisches Lexikon der Schweiz", url: "https://hls-dhs-dss.ch/de/articles/001799/2007-06-12/" }
+  }
+];
+
+/* Sprüche am Ende: ab wie viel Prozent welcher Titel gilt */
+const TITEL = [
+  { ab: 100, titel: "Weihnachtslegende",      text: "Alles richtig. Der Weihnachtsmann fragt, ob du seinen Job willst." },
+  { ab: 70,  titel: "Oberwichtel",            text: "Stark! Du darfst als Erstes an den Plätzchenteller." },
+  { ab: 40,  titel: "Plätzchentester",        text: "Solide. Der Schneemann nickt anerkennend." },
+  { ab: 0,   titel: "Verirrtes Rentier",      text: "Der Schneemann hat viele Schneebälle abbekommen. Er verzeiht dir." }
+];
+</script>
+
+<style>
+:root{
+  --nacht:#232f5c; --daemmer:#6b5488; --glut:#f0a184;
+  --schnee:#f5f8ff; --schatten:#cdd8ef; --tinte:#1d2747;
+  --h:clamp(230px,38vh,360px); --p:1px;
+  --rot:#c9303e; --gruen:#1e7a55; --gold:#ffc94d;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{
+  font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,"Segoe UI",system-ui,sans-serif;
+  color:var(--tinte); background:var(--schnee);
+  min-height:100dvh; display:flex; flex-direction:column; overflow-x:hidden;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--rot);outline-offset:3px}
+[hidden]{display:none!important}
+
+#schnee{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* Bühne */
+.buehne{
+  position:relative;flex:none;height:var(--h);overflow:hidden;
+  background:linear-gradient(var(--nacht) 0%,var(--daemmer) 58%,var(--glut) 100%);
+}
+.buehne svg.szene{position:absolute;left:50%;bottom:0;height:92%;width:auto;transform:translateX(-50%);overflow:visible}
+#kette{position:absolute;top:0;left:0;width:100%;height:64px;overflow:visible}
+.birne{fill:#46507c;transition:fill .3s}
+.birne.an{fill:var(--c);filter:drop-shadow(0 0 7px var(--c));animation:funkeln 1.8s ease-in-out infinite alternate}
+.birne.aus{fill:#171f3f}
+.birne.jetzt{stroke:#fff;stroke-width:2}
+@keyframes funkeln{to{opacity:.65}}
+#ton{
+  position:absolute;right:10px;bottom:12px;z-index:7;width:44px;height:44px;border-radius:50%;
+  border:0;background:var(--tinte);font-size:20px;line-height:1
+}
+
+/* Schneemann */
+.mann,.mann g{transform-box:fill-box}
+.mann{transform-origin:50% 100%;animation:atmen 3s ease-in-out infinite}
+.kopf,.hut,.nase{transform-origin:50% 100%}
+.armL{transform-origin:100% 100%}.armR{transform-origin:0 100%}
+.auge{transform-box:fill-box;transform-origin:center;animation:blinzeln 4.5s infinite}
+@keyframes atmen{50%{transform:scale(1.02,.98)}}
+@keyframes blinzeln{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#mundTraurig,#platsch{opacity:0}
+.sad #mundFroh{opacity:0}.sad #mundTraurig{opacity:1}
+
+.huepf .mann{animation:huepf .55s ease-in-out 2}
+@keyframes huepf{0%,100%{transform:none}15%{transform:scale(1.15,.8)}50%{transform:translateY(-46px) scale(.93,1.1)}85%{transform:scale(1.12,.85)}}
+.salto .mann{animation:salto 1.1s cubic-bezier(.4,0,.4,1)}
+@keyframes salto{0%,100%{transform:none}15%{transform:scale(1.15,.78)}50%{transform:translateY(-55px) rotate(180deg)}85%{transform:rotate(360deg) scale(1.12,.85)}99.9%{transform:rotate(360deg)}}
+.hutwurf .hut{animation:hutwurf 1.1s ease-in-out}
+@keyframes hutwurf{0%,100%{transform:none}45%{transform:translateY(-70px) rotate(360deg)}90%{transform:rotate(720deg)}99.9%{transform:rotate(720deg)}}
+.huepf .armL,.salto .armL,.hutwurf .armL{animation:winkL .28s ease-in-out 4 alternate}
+.huepf .armR,.salto .armR,.hutwurf .armR{animation:winkR .28s ease-in-out 4 alternate}
+@keyframes winkL{to{transform:rotate(38deg)}}
+@keyframes winkR{to{transform:rotate(-38deg)}}
+
+#ball{opacity:0}
+.treffer #ball{animation:ball .42s linear}
+@keyframes ball{0%{opacity:1;transform:translate(190px,40px) scale(.6)}50%{transform:translate(95px,-32px) scale(1)}99%{opacity:1;transform:none}100%{opacity:0}}
+.treffer #platsch{animation:platsch 1.9s .4s}
+@keyframes platsch{0%{opacity:1;transform:scale(.3)}12%{transform:scale(1.15)}55%{opacity:1;transform:none}100%{opacity:0;transform:translateY(26px) scale(.8,1.3)}}
+#platsch{transform-box:fill-box;transform-origin:center}
+.treffer .kopf{animation:nicken .7s .4s}
+@keyframes nicken{20%{transform:rotate(-20deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}}
+.nasab .nase{animation:nasab 1.9s}
+@keyframes nasab{0%{transform:none}12%{transform:translate(6px,-14px) rotate(40deg)}40%{transform:translate(20px,128px) rotate(300deg)}50%{transform:translate(26px,112px) rotate(340deg)}60%,80%{transform:translate(30px,128px) rotate(360deg)}99.9%{transform:rotate(360deg)}100%{transform:none}}
+.schmelz .mann{animation:schmelz 1.9s ease-in-out}
+@keyframes schmelz{35%,60%{transform:scale(1.5,.32)}78%{transform:scale(.88,1.14)}90%{transform:scale(1.05,.95)}}
+
+#schlitten{position:absolute;top:calc(60*var(--p));left:100%;font-size:calc(34*var(--p));white-space:nowrap;z-index:3;pointer-events:none}
+.fahrer{position:relative;display:inline-block;width:calc(74*var(--p));height:calc(92*var(--p));margin-left:calc(2*var(--p));vertical-align:middle}
+/* Foto schaut nach rechts, der Schlitten fliegt zuerst nach links: darum gespiegelt */
+.kopfbild{position:absolute;left:calc(12*var(--p));top:0;width:calc(60*var(--p));transform:scaleX(-1)}
+.kopfbild img{width:100%;display:block}
+.kopfbild svg{position:absolute;left:calc(-5*var(--p));top:calc(-23*var(--p));width:calc(60*var(--p));transform:rotate(-3deg)}
+.kufen{position:absolute;left:0;bottom:calc(-23*var(--p));font-size:calc(52*var(--p));line-height:1}
+/* hin nach links, dann gespiegelt zurück nach rechts */
+#schlitten.runde{animation:runde 22s linear 1.5s infinite}
+#schlitten.flug{animation:flug 13s linear infinite}
+@keyframes runde{
+  0%{transform:translate(0,20px) rotate(4deg)}
+  9%{transform:translate(-40vw,0) rotate(-3deg)}
+  18%{transform:translate(-80vw,16px) rotate(3deg)}
+  27%,49.9%{transform:translate(calc(-100vw - 330px),-10px)}
+  50%{transform:translate(calc(-100vw - 330px),20px) scaleX(-1) rotate(4deg)}
+  59%{transform:translate(calc(-60vw - 330px),0) scaleX(-1) rotate(-3deg)}
+  68%{transform:translate(calc(-20vw - 330px),16px) scaleX(-1) rotate(3deg)}
+  77%,99.9%{transform:translate(0,-10px) scaleX(-1)}
+  100%{transform:translate(0,20px) rotate(4deg)}
+}
+@keyframes flug{
+  0%{transform:translate(0,20px) rotate(4deg)}
+  17%{transform:translate(-40vw,0) rotate(-3deg)}
+  33%{transform:translate(-80vw,16px) rotate(3deg)}
+  49.9%{transform:translate(calc(-100vw - 330px),-10px)}
+  50%{transform:translate(calc(-100vw - 330px),20px) scaleX(-1) rotate(4deg)}
+  67%{transform:translate(calc(-60vw - 330px),0) scaleX(-1) rotate(-3deg)}
+  83%{transform:translate(calc(-20vw - 330px),16px) scaleX(-1) rotate(3deg)}
+  99.9%{transform:translate(0,-10px) scaleX(-1)}
+  100%{transform:translate(0,20px) rotate(4deg)}
+}
+
+/* Spielbereich */
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:12px 18px calc(28px + env(safe-area-inset-bottom));position:relative;z-index:6}
+h1{font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(1.25rem,5.4vw,1.6rem);line-height:1.25;text-wrap:balance;margin-bottom:16px}
+h1:focus,h2:focus{outline:none}
+p{line-height:1.5}
+.start p,.ende p{margin:12px 0 20px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;padding:14px 16px;font-size:1.1rem;border:2px solid #8391b8;border-radius:14px;background:#fff;margin-bottom:14px}
+.haupt{
+  display:block;width:100%;padding:16px;border:0;border-radius:16px;background:var(--rot);color:#fff;
+  font-weight:700;font-size:1.15rem;text-align:center;text-decoration:none;box-shadow:0 5px 0 #8d1c28;transition:transform .1s,box-shadow .1s
+}
+.haupt:active{transform:translateY(4px);box-shadow:0 1px 0 #8d1c28}
+.haupt.wa{background:var(--gruen);box-shadow:0 5px 0 #11513a}
+.neben{display:block;width:100%;margin-top:16px;padding:14px;border:2px solid var(--tinte);border-radius:16px;background:none;font-weight:700}
+.antworten{display:grid;gap:11px}
+.antwort{
+  width:100%;min-height:54px;padding:13px 16px;text-align:left;font-size:1.05rem;font-weight:600;line-height:1.3;
+  background:#fff;border:2px solid var(--schatten);border-radius:16px;box-shadow:0 4px 0 var(--schatten);
+  animation:rein .4s backwards cubic-bezier(.3,1.5,.5,1);animation-delay:calc(var(--i)*70ms)
+}
+@keyframes rein{from{opacity:0;transform:translateY(26px) scale(.95)}}
+.antwort:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--schatten)}
+.antwort:disabled{cursor:default;color:#5b6687}
+.antwort.gut:disabled{background:var(--gruen);border-color:var(--gruen);color:#fff;box-shadow:0 4px 0 #11513a;animation:plopp .4s}
+.antwort.schlecht:disabled{background:#fbe3e4;border-color:var(--rot);color:#8d1c28;box-shadow:none;animation:wackel .4s}
+@keyframes plopp{40%{transform:scale(1.05)}}
+@keyframes wackel{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.aufloesung{margin:16px 0 14px}
+.aufloesung strong{display:block;font-size:1.15rem}
+.quelle{display:block;width:fit-content;padding:8px 0;font-size:.9rem;color:#33508f}
+.knoepfe{display:flex;gap:10px;margin-top:14px}
+.knoepfe .neben{width:auto;flex:none;margin:0;padding:12px 18px}
+.punkte{font-size:clamp(3.4rem,18vw,5rem);font-weight:800;line-height:1;color:var(--rot);margin-bottom:6px;font-variant-numeric:tabular-nums}
+
+/* Handy: alles auf einen Bildschirm, ohne Scrollen */
+@media (max-width:600px),(max-height:700px){
+  :root{--h:clamp(120px,25vh,240px);--p:.62px}
+  @supports (height:1svh){:root{--h:clamp(120px,25svh,240px)}}
+  main{padding:8px 16px calc(10px + env(safe-area-inset-bottom))}
+  h1{font-size:clamp(1.5rem,7vw,2.1rem)}
+  h2{font-size:clamp(1.05rem,4.9vw,1.35rem);line-height:1.2;margin-bottom:10px}
+  p{line-height:1.4}
+  .start p,.ende p{margin:8px 0 14px}
+  .antworten{gap:9px}
+  .antwort{min-height:46px;padding:8px 14px;font-size:1rem;line-height:1.2;border-radius:14px;box-shadow:0 3px 0 var(--schatten)}
+  .antwort.rest{display:none}
+  .aufloesung{margin:12px 0 0;line-height:1.35}
+  .quelle{padding:6px 0 0}
+  .haupt{padding:13px;font-size:1.08rem}
+  .neben{margin-top:14px;padding:11px}
+  .knoepfe{margin-top:12px}
+  .punkte{font-size:clamp(2.8rem,15vw,4rem)}
+  #ton{width:40px;height:40px;bottom:6px;font-size:18px}
+}
+@media (max-width:600px) and (min-height:720px){:root{--p:.8px}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #schlitten{left:auto;right:16px}
+  #schlitten:not(.flug){display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="schnee" aria-hidden="true"></canvas>
+
+<div class="buehne" id="buehne">
+  <svg id="kette" aria-hidden="true"></svg>
+  <div id="schlitten" aria-hidden="true">🦌🦌🦌<span class="fahrer"><span class="kopfbild"><img alt="" src="data:image/webp;base64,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"><svg viewBox="0 0 100 60"><path d="M86 46 Q76 4 38 6 Q8 10 8 40 Q20 24 30 26 Q16 34 14 46Z" fill="#c9303e"/><rect x="8" y="40" width="84" height="15" rx="7.5" fill="#fff"/><circle cx="8" cy="42" r="8" fill="#fff"/></svg></span><span class="kufen">🛷</span></span></div>
+  <svg class="szene" viewBox="0 0 400 300" aria-hidden="true">
+    <!-- Hügel und Bäume -->
+    <path d="M-900 238 Q-500 170 -150 226 T350 214 T900 206 T1300 238 V310 H-900Z" fill="#a9b7dc"/>
+    <g fill="#2c4a63">
+      <path d="M52 238 l26-62 26 62z M58 206 l20-50 20 50z"/>
+      <path d="M8 246 l20-48 20 48z M13 220 l15-38 15 38z"/>
+      <path d="M318 240 l28-68 28 68z M325 204 l21-54 21 54z"/>
+      <path d="M-128 240 l24-58 24 58z M-122 210 l18-46 18 46z"/>
+      <path d="M470 240 l24-58 24 58z M476 210 l18-46 18 46z"/>
+    </g>
+    <path d="M-900 262 Q-300 238 200 262 T1300 256 V310 H-900Z" fill="#f5f8ff"/>
+    <!-- Schneemann -->
+    <ellipse cx="200" cy="276" rx="66" ry="8" fill="#cdd8ef"/>
+    <g class="mann">
+      <g class="armL"><path d="M158 186 L112 158 M126 167 L116 146 M124 165 L104 170" stroke="#6b4630" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+      <g class="armR"><path d="M242 186 L288 158 M274 167 L284 146 M276 165 L296 170" stroke="#6b4630" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+      <circle cx="200" cy="228" r="50" fill="#fff"/><path d="M156 252 A50 50 0 0 0 249 238 A56 56 0 0 1 156 252Z" fill="#dbe4f6"/>
+      <circle cx="200" cy="176" r="38" fill="#fff"/>
+      <g fill="#1d2747"><circle cx="200" cy="182" r="4"/><circle cx="200" cy="200" r="4"/><circle cx="200" cy="222" r="4.5"/></g>
+      <g class="kopf">
+        <circle cx="200" cy="124" r="31" fill="#fff"/>
+        <g fill="#1d2747"><circle class="auge" cx="189" cy="117" r="4"/><circle class="auge" cx="211" cy="117" r="4"/></g>
+        <circle cx="180" cy="129" r="5" fill="#f7c3c0"/><circle cx="220" cy="129" r="5" fill="#f7c3c0"/>
+        <path id="mundFroh" d="M188 136 Q200 148 212 136" stroke="#1d2747" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <path id="mundTraurig" d="M190 143 Q200 134 210 143" stroke="#1d2747" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <g class="nase"><path d="M198 121 L232 128 L198 131Z" fill="#ee7d2b"/></g>
+        <g class="hut">
+          <rect x="166" y="92" width="68" height="9" rx="4.5" fill="#1d2747"/>
+          <rect x="178" y="58" width="44" height="38" rx="4" fill="#1d2747"/>
+          <rect x="178" y="82" width="44" height="9" fill="#c9303e"/>
+        </g>
+        <path id="platsch" d="M200 96 l7 13 15-6 -4 15 15 6 -14 8 5 15 -15-4 -8 14 -7-14 -16 5 5-16 -14-7 14-7 -5-15 15 5z" fill="#dbe9ff" stroke="#b5c7ea" stroke-width="2"/>
+      </g>
+      <path d="M168 146 Q200 164 232 146 L234 156 Q200 175 166 156Z" fill="#c9303e"/>
+      <path d="M216 160 l14 34 -14 4 -10-34z" fill="#a82432"/>
+    </g>
+    <circle id="ball" cx="204" cy="124" r="13" fill="#fff" stroke="#b5c7ea" stroke-width="2"/>
+  </svg>
+  <button id="ton" type="button" aria-label="Ton ausschalten">🔔</button>
+</div>
+
+<main>
+  <section class="start" id="start">
+    <h1>Das grosse Familien-Weihnachtsquiz</h1>
+    <p id="intro"></p>
+    <form id="form">
+      <label for="name">Wie heisst du?</label>
+      <input id="name" maxlength="20" autocomplete="off" placeholder="z. B. Levi oder Ameo">
+      <button class="haupt">Los geht’s!</button>
+    </form>
+  </section>
+
+  <section id="spiel" hidden>
+    <h2 id="frage" tabindex="-1"></h2>
+    <div class="antworten" id="antworten"></div>
+    <div id="live" aria-live="polite"></div>
+    <div class="knoepfe">
+      <button class="neben" id="zurueck" type="button" hidden>Zurück</button>
+      <button class="haupt" id="weiter" type="button" hidden></button>
+    </div>
+  </section>
+
+  <section class="ende" id="ende" hidden>
+    <div class="punkte" id="punkte"></div>
+    <h1 id="titel" tabindex="-1"></h1>
+    <p id="spruch"></p>
+    <a class="haupt wa" id="teilen" target="_blank" rel="noopener">Ergebnis in WhatsApp teilen</a>
+    <button class="neben" id="nochmal" type="button">Nochmal spielen</button>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FARBEN = ["#ff5964","#ffc94d","#4fd69c","#6cc5ff","#ff9ad5"];
+const LOB   = ["Richtig!","Volltreffer!","Ho ho hoch die Hände!","Bingo, du Lebkuchen!","Glänzend!"];
+const TROST = ["Autsch!","Knapp daneben ist auch vorbei.","Der arme Schneemann!","Leider nein.","Da war wohl zu viel Punsch im Spiel."];
+let nr = 0, punkte = 0, name = "", verlauf = [], reihen = [], wahl = [], timer;
+
+const zufall = a => a[Math.floor(Math.random()*a.length)];
+function mischen(a){
+  a = [...a];
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+/* ---------- Lichterkette = Fortschritt ---------- */
+function kette(){
+  const w = innerWidth, n = FRAGEN.length, tief = Math.min(26, $("buehne").offsetHeight*.07), y = x => 6 + tief*Math.sin(Math.PI*x/w);
+  let d = "M0 6", b = "";
+  for(let x=0;x<=w;x+=w/40) d += ` L${x} ${y(x)}`;
+  for(let i=0;i<n;i++){
+    const x = w*(i+.5)/n, s = verlauf[i];
+    const k = (s===true ? "an" : s===false ? "aus" : "") + (i===nr && !$("spiel").hidden ? " jetzt" : "");
+    b += `<rect x="${x-3}" y="${y(x)-2}" width="6" height="7" fill="#141b38"/>
+          <ellipse class="birne ${k}" style="--c:${FARBEN[i%5]};animation-delay:${-i*.37}s" cx="${x}" cy="${y(x)+13}" rx="7" ry="9.5"/>`;
+  }
+  $("kette").innerHTML = `<path d="${d}" fill="none" stroke="#141b38" stroke-width="3"/>${b}`;
+}
+
+/* ---------- Schneemann ---------- */
+function gag(klasse, traurig){
+  const b = $("buehne");
+  clearTimeout(timer);
+  b.classList.remove("huepf","salto","hutwurf","treffer","nasab","schmelz","sad");
+  void b.offsetWidth;
+  b.classList.add(klasse);
+  if(traurig) b.classList.add("sad");
+  timer = setTimeout(()=>b.classList.remove(klasse,"sad"), 2400);
+}
+
+/* ---------- Töne ---------- */
+let audio, tonAn = true;
+function ton(noten, form="triangle"){
+  if(!tonAn) return;
+  try{
+    audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+    audio.resume();
+    noten.forEach(([f,start,dauer,ziel])=>{
+      const t = audio.currentTime+start, o = audio.createOscillator(), g = audio.createGain();
+      o.type = form; o.frequency.setValueAtTime(f,t);
+      if(ziel) o.frequency.exponentialRampToValueAtTime(ziel,t+dauer);
+      g.gain.setValueAtTime(.16,t); g.gain.exponentialRampToValueAtTime(.001,t+dauer);
+      o.connect(g).connect(audio.destination); o.start(t); o.stop(t+dauer);
+    });
+  }catch(e){}
+}
+$("ton").onclick = () => {
+  tonAn = !tonAn;
+  $("ton").textContent = tonAn ? "🔔" : "🔕";
+  $("ton").setAttribute("aria-label", tonAn ? "Ton ausschalten" : "Ton einschalten");
+};
+
+/* ---------- Schnee und Konfetti ---------- */
+const cv = $("schnee"), cx = cv.getContext("2d");
+let flocken = [], konfetti = [], letzte = 0;
+function groesse(){
+  const d = Math.min(devicePixelRatio||1,2);
+  cv.width = innerWidth*d; cv.height = innerHeight*d; cx.setTransform(d,0,0,d,0,0);
+  kette();
+}
+function knall(anzahl){
+  if(ruhig) return;
+  for(let i=0;i<anzahl;i++) konfetti.push({
+    x:innerWidth/2, y:$("buehne").offsetHeight*.6, vx:(Math.random()-.5)*11, vy:-Math.random()*11-3,
+    r:Math.random()*6, vr:(Math.random()-.5)*.4, f:zufall(FARBEN), g:5+Math.random()*6
+  });
+}
+function bild(t){
+  const dt = Math.min((t-letzte)/16.7,3); letzte = t;
+  const h = $("buehne").offsetHeight - scrollY;
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  cx.fillStyle = "#fff";
+  for(const f of flocken){
+    f.y += f.v*dt; f.x += Math.sin(t/900+f.p)*.35*dt;
+    if(f.y > .92) { f.y = -.03; f.x = Math.random()*innerWidth; }
+    cx.globalAlpha = f.a; cx.beginPath(); cx.arc(f.x, f.y*h, f.r, 0, 7); cx.fill();
+  }
+  cx.globalAlpha = 1;
+  konfetti = konfetti.filter(k=>k.y < innerHeight+20);
+  for(const k of konfetti){
+    k.vy += .28*dt; k.vx *= .99; k.x += k.vx*dt; k.y += k.vy*dt; k.r += k.vr*dt;
+    cx.save(); cx.translate(k.x,k.y); cx.rotate(k.r); cx.fillStyle = k.f;
+    cx.fillRect(-k.g/2,-k.g/4,k.g,k.g/2); cx.restore();
+  }
+  requestAnimationFrame(bild);
+}
+
+/* ---------- Ablauf ---------- */
+function zeige(id){
+  for(const s of ["start","spiel","ende"]) $(s).hidden = s!==id;
+  scrollTo(0,0);
+}
+function start(){
+  nr = 0; punkte = 0; verlauf = []; reihen = []; wahl = [];
+  FRAGEN.splice(0, FRAGEN.length, ...mischen(FRAGEN));   // jedes Spiel in neuer Reihenfolge
+  $("schlitten").classList.remove("flug"); $("schlitten").classList.add("runde");
+  zeige("spiel"); frage();
+}
+function frage(){
+  const f = FRAGEN[nr];
+  $("frage").textContent = f.frage;
+  $("live").textContent = ""; $("weiter").hidden = true;
+  $("zurueck").hidden = nr===0;
+  reihen[nr] = reihen[nr] || mischen([f.richtig,...f.falsch]);
+  $("antworten").replaceChildren(...reihen[nr].map((text,i)=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "antwort"; b.textContent = text; b.style.setProperty("--i",i);
+    b.onclick = () => antwort(b, text===f.richtig);
+    return b;
+  }));
+  if(verlauf[nr]!==undefined) aufloesen(false);   // schon beantwortet: nur ansehen
+  kette(); scrollTo(0,0);
+  $("frage").focus({preventScroll:true});
+}
+function antwort(knopf, ok){
+  verlauf[nr] = ok; wahl[nr] = knopf.textContent; if(ok) punkte++;
+  aufloesen(true);
+  kette();
+  $("weiter").focus({preventScroll:true});
+  $("weiter").scrollIntoView({block:"nearest",behavior:ruhig?"auto":"smooth"});
+}
+function aufloesen(neu){
+  const f = FRAGEN[nr], ok = verlauf[nr];
+  for(const b of $("antworten").children){
+    b.disabled = true;
+    if(b.textContent===f.richtig) b.classList.add("gut");
+    else if(b.textContent===wahl[nr]) b.classList.add("schlecht");
+    else b.classList.add("rest");
+  }
+  if(!neu || f.ernst){
+    // keine Effekte
+  }else if(ok){
+    gag(zufall(["huepf","salto","hutwurf"])); knall(45);
+    ton([[784,0,.25],[988,.1,.25],[1319,.2,.5]]);
+  }else{
+    gag(zufall(["treffer","nasab","schmelz"]), true);
+    ton([[330,0,.55,90]], "sawtooth");
+    if(navigator.vibrate) navigator.vibrate(120);
+  }
+  const div = document.createElement("div"), s = document.createElement("strong");
+  div.className = "aufloesung"; s.textContent = (!neu || f.ernst) ? (ok?"Richtig.":"Leider falsch.") : zufall(ok?LOB:TROST);
+  div.append(s, f.info||"");
+  if(f.quelle){
+    const a = document.createElement("a");
+    a.className = "quelle"; a.href = f.quelle.url; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = `Quelle: ${f.quelle.name}`;
+    div.append(a);
+  }
+  $("live").replaceChildren(div);
+  $("weiter").textContent = nr+1<FRAGEN.length ? "Nächste Frage" : "Zum Ergebnis";
+  $("weiter").hidden = false;
+}
+function ende(){
+  const n = FRAGEN.length, t = TITEL.find(t=>punkte/n*100>=t.ab);
+  zeige("ende"); kette();
+  $("punkte").textContent = `${punkte} / ${n}`;
+  $("titel").textContent = name ? `${name}, du bist: ${t.titel}!` : `Du bist: ${t.titel}!`;
+  $("spruch").textContent = t.text;
+  const link = location.protocol.startsWith("http") ? "\n" + location.origin + location.pathname : "";
+  const wer = name ? `${name} hat` : "Ich habe";
+  $("teilen").href = "https://wa.me/?text=" + encodeURIComponent(
+    `🎄 Weihnachtsquiz: ${wer} ${punkte} von ${n} Punkten geschafft!\n` +
+    verlauf.map(v=>v?"🌟":"⚫").join("") + `\nTitel: ${t.titel}\nWer schafft mehr?${link}`);
+  $("schlitten").classList.remove("runde"); $("schlitten").classList.add("flug");
+  gag("salto"); knall(140);
+  ton([[659,0,.18],[659,.2,.18],[659,.4,.35],[784,.8,.2],[1047,1,.7]]);
+  $("titel").focus({preventScroll:true});
+}
+
+$("form").onsubmit = e => { e.preventDefault(); name = $("name").value.trim(); document.activeElement.blur(); start(); };
+$("weiter").onclick = () => { nr++; nr<FRAGEN.length ? frage() : ende(); };
+$("zurueck").onclick = () => { nr--; frage(); };
+$("nochmal").onclick = start;
+$("intro").textContent = `${FRAGEN.length} Fragen. Jede richtige Antwort bringt ein Licht zum Leuchten, jede falsche bekommt der Schneemann ab.`;
+
+if(!ruhig){
+  flocken = Array.from({length:70},()=>({x:Math.random()*innerWidth,y:Math.random(),r:1+Math.random()*2.6,
+    v:.0012+Math.random()*.0028,p:Math.random()*7,a:.5+Math.random()*.5}));
+  requestAnimationFrame(bild);
+}
+addEventListener("resize", groesse);
+groesse();
+</script>
+</body>
+</html>
